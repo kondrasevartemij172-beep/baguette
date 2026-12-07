@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Кофейня Baguette — Мытищи</title>
+  <meta name="description" content="Кофейня Baguette в Мытищах: кофе своей обжарки, десерты без добавленного сахара и зона отдыха в гамаках. Ул. Комарова, 2, корп. 3. Доставка и самовывоз, ежедневно 10:00–21:00.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Кофейня Baguette — Мытищи">
+  <meta property="og:description" content="Кофе своей обжарки, десерты без добавленного сахара и зона с гамаками. Доставка по Мытищам, самовывоз, ежедневно 10:00–21:00.">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="theme-color" content="#2D1B12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232D1B12'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='62' fill='%23D4A574' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: url('https://img.goodfon.ru/wallpaper/nbig/1/18/coffee-beans-coffee-grains.webp') no-repeat center center;
+      --ink: #2D1B12;
+      --cream: #FFF8F0;
+      --terracotta: #C86B3D;
+      --terracotta-dark: #A0522D;
+      --warm-gold: #D4A574;
+      --muted: #9D8470;
+      --line: rgba(200, 107, 61, 0.25);
+      --card: rgba(45, 27, 18, 0.88);
+      --card-border: rgba(212, 165, 116, 0.3);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: "Montserrat", "Inter", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Фото-фон кофейных зёрен */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      background-size: cover;
+      z-index: 0;
+      filter: brightness(0.45) saturate(1.1);
+    }
+
+    /* Тёплый ореол + виньетка */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(200, 107, 61, 0.28) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(212, 165, 116, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(45, 27, 18, 0.7) 0%, rgba(45, 27, 18, 0.95) 100%);
+      z-index: 0;
+    }
+
+    /* Органический паттерн листьев */
+    .page::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23C86B3D' fill-opacity='0.03' d='M60 10c-8 0-15 4-19 10 4 6 11 10 19 10s15-4 19-10c-4-6-11-10-19-10zm0 20c-8 0-15 4-19 10 4 6 11 10 19 10s15-4 19-10c-4-6-11-10-19-10zm60-20c-8 0-15 4-19 10 4 6 11 10 19 10s15-4 19-10c-4-6-11-10-19-10zm0 20c-8 0-15 4-19 10 4 6 11 10 19 10s15-4 19-10c-4-6-11-10-19-10zm-60 60c-8 0-15 4-19 10 4 6 11 10 19 10s15-4 19-10c-4-6-11-10-19-10zm0 20c-8 0-15 4-19 10 4 6 11 10 19 10s15-4 19-10c-4-6-11-10-19-10zm60-20c-8 0-15 4-19 10 4 6 11 10 19 10s15-4 19-10c-4-6-11-10-19-10zm0 20c-8 0-15 4-19 10 4 6 11 10 19 10s15-4 19-10c-4-6-11-10-19-10z'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 7.5rem; /* место под нижние кнопки */
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding-block: 1.5rem;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      padding-block: 2.5rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border-bottom: 2px solid var(--line);
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--warm-gold), transparent);
+    }
+
+    .logo {
+      font-family: "Playfair Display", "Georgia", serif;
+      font-size: clamp(2.2rem, 7vw, 3.5rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+
+    .logo .mark {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.55em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--warm-gold);
+    }
+
+    .badge-hammock {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--warm-gold) 100%);
+      color: var(--ink);
+      padding: 0.35rem 0.85rem;
+      border-radius: 2px;
+      box-shadow: 0 4px 16px rgba(200, 107, 61, 0.4);
+      align-self: center;
+      animation: gentle-sway 4s ease-in-out infinite;
+    }
+
+    @keyframes gentle-sway {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+
+    .slogan {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin: 0.6rem 0 0 0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding-block: 4rem 3rem;
+      position: relative;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 1px;
+      background: var(--warm-gold);
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.5;
+    }
+    .hero::before { left: 10%; }
+    .hero::after { right: 10%; }
+
+    .hero h1 {
+      font-family: "Playfair Display", "Georgia", serif;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0 auto 1.25rem;
+      max-width: 18ch;
+      color: var(--cream);
+      text-shadow: 0 2px 16px rgba(200, 107, 61, 0.3);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--warm-gold);
+      display: block;
+      font-size: 0.9em;
+    }
+
+    .hero p {
+      max-width: 52ch;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding-block: 2.5rem; }
+
+    h2 {
+      font-family: "Playfair Display", "Georgia", serif;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 500;
+      color: var(--warm-gold);
+      margin: 0 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    h2::before {
+      content: '';
+      width: 3px;
+      height: 1.5rem;
+      background: linear-gradient(180deg, var(--terracotta), var(--warm-gold));
+      border-radius: 2px;
+    }
+
+    h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 2rem;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--terracotta);
+      box-shadow: 0 16px 40px rgba(200, 107, 61, 0.15);
+    }
+
+    .card h3 {
+      font-family: "Playfair Display", "Georgia", serif;
+      font-size: 1.35rem;
+      color: var(--warm-gold);
+      margin: 0 0 0.75rem;
+    }
+
+    .card p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--warm-gold) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 16px rgba(200, 107, 61, 0.3);
+    }
+
+    .card .icon svg { width: 24px; height: 24px; color: var(--ink); }
+
+    /* ===== MENU ===== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .dish {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .dish:hover {
+      transform: translateY(-5px) rotate(-0.5deg);
+      border-color: var(--terracotta);
+      box-shadow: 0 14px 34px rgba(200, 107, 61, 0.2);
+    }
+
+    .dish-popular::after {
+      content: 'ПОПУЛЯРНОЕ';
+      position: absolute;
+      top: -10px;
+      right: 14px;
+      background: var(--terracotta);
+      color: var(--cream);
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      box-shadow: 0 2px 8px rgba(200, 107, 61, 0.4);
+    }
+
+    .dish-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .dish-name {
+      font-family: "Playfair Display", "Georgia", serif;
+      font-size: 1.25rem;
+      color: var(--cream);
+      margin: 0;
+      flex: 1;
+    }
+
+    .dish-price {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--warm-gold);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .dish-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .dish-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 20px;
+      background: rgba(212, 165, 116, 0.15);
+      color: var(--warm-gold);
+      border: 1px solid var(--line);
+    }
+
+    /* ===== FEATURES / USP ===== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-3px);
+      border-color: var(--terracotta);
+    }
+
+    .feature .num {
+      font-family: "Playfair Display", "Georgia", serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature h4 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      margin: 0 0 0.4rem;
+    }
+
+    .feature p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    /* ===== CONTACTS ===== */
+    .contacts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-block {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 1.75rem;
+    }
+
+    .contact-block strong {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--warm-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-block p { margin: 0; font-size: 1.05rem; line-height: 1.6; }
+
+    .contact-block a {
+      color: var(--cream);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-block a:hover { border-color: var(--terracotta); color: var(--warm-gold); }
+
+    .contact-block .clickable { cursor: pointer; }
+
+    /* ===== ORDER FORM ===== */
+    .order-section {
+      background: linear-gradient(135deg, rgba(200, 107, 61, 0.12) 0%, rgba(212, 165, 116, 0.08) 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-top: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: radial-gradient(ellipse, rgba(200, 107, 61, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .order-section h2 { margin-bottom: 1.5rem; }
+
+    .order-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      max-width: 700px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255, 248, 240, 0.1);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+      color: var(--cream);
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .form-group select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A574' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 14px;
+      padding-right: 2.75rem;
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: #2D1B12;
+      color: #FFF8F0;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); opacity: 0.6; }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(200, 107, 61, 0.2);
+      background: rgba(255, 248, 240, 0.15);
+    }
+
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    .form-submit {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--warm-gold) 100%);
+      color: var(--ink);
+      border-color: var(--terracotta);
+      box-shadow: 0 4px 20px rgba(200, 107, 61, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--warm-gold) 0%, var(--terracotta) 100%);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(200, 107, 61, 0.5), 0 0 24px rgba(200, 107, 61, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--warm-gold);
+      border-color: var(--warm-gold);
+    }
+
+    .btn-secondary:hover {
+      background: var(--warm-gold);
+      color: var(--ink);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(212, 165, 116, 0.3);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding-block: 2.5rem 1.5rem;
+      border-top: 1px solid var(--line);
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    footer p { margin: 0.3rem 0; }
+
+    /* ===== FIXED BOTTOM BUTTONS (Unique placement: bottom-center floating pills) ===== */
+    .floating-actions {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1rem;
+      z-index: 100;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      animation: float-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes float-up {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    .floating-actions .btn {
+      padding: 0.95rem 1.75rem;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .floating-actions .btn-primary {
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--warm-gold) 100%);
+      border-color: transparent;
+    }
+
+    .floating-actions .btn-secondary {
+      background: rgba(255, 248, 240, 0.1);
+      border-color: var(--warm-gold);
+    }
+
+    .floating-actions .btn-secondary:hover {
+      background: var(--warm-gold);
+    }
+
+    /* ===== TOAST ===== */
+    .order-toast {
+      position: fixed;
+      bottom: 6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      max-width: min(90vw, 460px);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      text-align: center;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .order-toast strong { font-weight: 700; }
+    .order-toast[hidden] { display: none; }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 640px) {
+      .page { padding-bottom: 6rem; }
+      .floating-actions {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 2rem;
+        animation: none;
+      }
+      .floating-actions {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      .floating-actions .btn {
+        width: 100%;
+        padding: 1rem;
+      }
+      .order-toast {
+        bottom: 1rem;
+        border-radius: 16px;
+      }
+      .hero::before, .hero::after { display: none; }
+      .order-section { padding: 1.5rem; border-radius: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0s !important;
+        transition-duration: 0s !important;
+      }
+      .badge-hammock { animation: none; }
+      .floating-actions { animation: none; }
+      .dish:hover, .card:hover, .feature:hover { transform: none !important; }
+      .btn:hover { transform: none !important; box-shadow: none !important; }
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--warm-gold);
+      outline-offset: 3px;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <div class="container">
+      <header>
+        <div>
+          <a href="./" class="logo">Baguette<span class="mark">Кофейня</span></a>
+          <p class="slogan">Зона с гамаками • Кофе своей обжарки • Десерты</p>
+        </div>
+        <span class="badge-hammock">Есть гамаки</span>
+      </header>
+
+      <section class="hero">
+        <h1>Место, где <em>время замедляется</em></h1>
+        <p>Уютная кофейня в Мытищах с уникальной зоной отдыха в гамаках. Свой кофе, свежая выпечка и десерты без сахара. Идеально для работы, встреч или просто передышки.</p>
+      </section>
+
+      <section>
+        <h2>О нас</h2>
+        <div class="about-grid">
+          <div class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3>Атмосфера</h3>
+            <p>Просторный зал с мягким светом, зелёные уголки и уникальная зона с гамаками — можно лечь, закрыть глаза и на 15 минут уйти от городского шума.</p>
+          </div>
+          <div class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>Своя обжарка</h3>
+            <p>Кофейные зёрна обжариваем сами — подбираем профиль под каждый сорт. Эспрессо, альтернативные способы, рафы и колд-брю — всё из свежеобжаренного.</p>
+          </div>
+          <div class="card">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Десерты без сахара</h3>
+            <p>Пончики, моти, макарони и чизкейки — вкусные, но без вреда для фигуры. Используем натуральные заменители сахара и цельнозерновую муку.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Меню</h2>
+        <div class="menu-grid">
+          <div class="dish dish-popular">
+            <div class="dish-header">
+              <h3 class="dish-name">Капучино</h3>
+              <span class="dish-price">180 ₽</span>
+            </div>
+            <p class="dish-desc">Эспрессо, молоко, густая пена. Классика, которая всегда срабатывает.</p>
+            <div class="dish-tags">
+              <span class="tag">Своя обжарка</span>
+              <span class="tag">Растительное молоко +20₽</span>
+            </div>
+          </div>
+          <div class="dish">
+            <div class="dish-header">
+              <h3 class="dish-name">Флэт Уайт</h3>
+              <span class="dish-price">200 ₽</span>
+            </div>
+            <p class="dish-desc">Двойной эспрессо с микро пеной. Насыщенный вкус кофе, мягкое молоко.</p>
+            <div class="dish-tags">
+              <span class="tag">Двойной эспрессо</span>
+            </div>
+          </div>
+          <div class="dish">
+            <div class="dish-header">
+              <h3 class="dish-name">Раф ванильный</h3>
+              <span class="dish-price">240 ₽</span>
+            </div>
+            <p class="dish-desc">Эспрессо, сливки, ванильный сироп, взбито в густую кремовую пену.</p>
+            <div class="dish-tags">
+              <span class="tag">Сладкое</span>
+              <span class="tag">Хит</span>
+            </div>
+          </div>
+          <div class="dish dish-popular">
+            <div class="dish-header">
+              <h3 class="dish-name">Моти в ассортименте</h3>
+              <span class="dish-price">200 ₽</span>
+            </div>
+            <p class="dish-desc">Мягкое рисовое тесто с натуральными начинками: клубника, манго, шоколад, фисташка.</p>
+            <div class="dish-tags">
+              <span class="tag">Без сахара</span>
+              <span class="tag">Веган</span>
+            </div>
+          </div>
+          <div class="dish">
+            <div class="dish-header">
+              <h3 class="dish-name">Пончик в ассортименте</h3>
+              <span class="dish-price">135 ₽</span>
+            </div>
+            <p class="dish-desc">Воздушные пончики на цельнозерновой муке. Глазурь: шоколад, ягода, карамель.</p>
+            <div class="dish-tags">
+              <span class="tag">Без сахара</span>
+              <span class="tag">Цельнозерновая мука</span>
+            </div>
+          </div>
+          <div class="dish">
+            <div class="dish-header">
+              <h3 class="dish-name">Макарони в ассортименте</h3>
+              <span class="dish-price">80 ₽</span>
+            </div>
+            <p class="dish-desc">Французские миндальные песочные пирожные с ганашем: шоколад, фисташка, соленая карамель, ягода.</p>
+            <div class="dish-tags">
+              <span class="tag">Глютен-фри</span>
+              <span class="tag">Миндальная мука</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Почему приходят к нам</h2>
+        <div class="features">
+          <div class="feature">
+            <div class="num">20+</div>
+            <h4>Сорта кофе</h4>
+            <p>Арабика из Эфиопии, Колумбии, Бразилии, Коста-Рики — обжариваем мелкими партиями</p>
+          </div>
+          <div class="feature">
+            <div class="num">6</div>
+            <h4>Гамаков</h4>
+            <p>Редкая для Мытищ зона отдыха в гамаках — перезагрузись за 15 минут</p>
+          </div>
+          <div class="feature">
+            <div class="num">0г</div>
+            <h4>Добавленного сахара</h4>
+            <p>Сладость даём эритритом и стевией вместо сахара — вкусно и без сахарных скачков</p>
+          </div>
+          <div class="feature">
+            <div class="num">10:00–21:00</div>
+            <h4>Ежедневно</h4>
+            <p>Без выходных. Утренний кофе, обеденный перерыв, вечерняя встреча — мы всегда рядом</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Контакты</h2>
+        <div class="contacts">
+          <div class="contact-block">
+            <strong>Адрес</strong>
+            <p>ул. Комарова, 2, корп. 3, Мытищи</p>
+            <p><a href="https://yandex.ru/maps/org/baguette/1699966039/" target="_blank" rel="noopener">Открыть в Яндекс.Картах →</a></p>
+          </div>
+          <div class="contact-block">
+            <strong>Телефон</strong>
+            <p><a href="tel:+79152196338" class="clickable">+7 (915) 219-63-38</a></p>
+            <p><a href="https://wa.me/79163334050" target="_blank" rel="noopener">Написать в WhatsApp →</a></p>
+          </div>
+          <div class="contact-block">
+            <strong>Режим работы</strong>
+            <p>Ежедневно 10:00 — 21:00</p>
+            <p>Без выходных</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Заказать доставку</h2>
+        <div class="order-section">
+          <form class="order-form" id="orderForm">
+            <div class="form-group">
+              <label for="name">Имя</label>
+              <input type="text" id="name" name="name" placeholder="Иван" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00" required>
+            </div>
+            <div class="form-group">
+              <label for="delivery">Способ получения</label>
+              <select id="delivery" name="delivery" required>
+                <option value="">Выберите способ</option>
+                <option value="delivery">Доставка (Мытищи)</option>
+                <option value="pickup">Самовывоз (ул. Комарова, 2, корп. 3)</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="address">Адрес доставки / Комментарий</label>
+              <textarea id="address" name="address" rows="3" placeholder="Улица, дом, квартира, этаж, подъезд или пожелания к заказу"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label for="items">Ваш заказ</label>
+              <textarea id="items" name="items" rows="4" placeholder="Например: 2 капучино, 1 моти клубника, 1 пончик шоколад" required></textarea>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V13h6v8"/></svg>
+                Оформить заказ
+              </button>
+              <a href="https://wa.me/79163334050" target="_blank" rel="noopener" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+                Написать в WhatsApp
+              </a>
+            </div>
+          </form>
+          <div class="order-toast" id="orderToast" role="status" aria-live="polite" hidden>
+            Заявка сформирована — откройте WhatsApp и отправьте сообщение. Мы подтвердим заказ.
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>2026 © Кофейня Baguette. Все права защищены.</p>
+        <p>ул. Комарова, 2, корп. 3, Мытищи • +7 (915) 219-63-38</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="floating-actions">
+    <button class="btn btn-primary" id="btnOrder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V13h6v8"/></svg>
+      Заказать доставку
+    </button>
+    <a class="btn btn-secondary" id="btnAddress" href="https://yandex.ru/maps/org/baguette/1699966039/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Выбрать адрес
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('orderForm');
+      var toast = document.getElementById('orderToast');
+      var btnOrder = document.getElementById('btnOrder');
+      var orderSection = document.querySelector('.order-section');
+      var toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        if (message) toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 9000);
+      }
+
+      // Плавный скролл к форме — без focus(), иначе на мобильных выскакивает клавиатура
+      if (btnOrder && orderSection) {
+        btnOrder.addEventListener('click', function () {
+          orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = form.querySelector('#name').value.trim();
+        var phone = form.querySelector('#phone').value.trim();
+        var delivery = form.querySelector('#delivery').value;
+        var address = form.querySelector('#address').value.trim();
+        var items = form.querySelector('#items').value.trim();
+
+        var text = [
+          'Заказ с сайта Baguette',
+          'Имя: ' + name,
+          'Телефон: ' + phone,
+          'Способ: ' + (delivery === 'delivery' ? 'Доставка по Мытищам' : 'Самовывоз (ул. Комарова, 2, корп. 3)'),
+          'Адрес / комментарий: ' + (address || '—'),
+          'Заказ: ' + (items || '—')
+        ].join('\n');
+
+        var url = 'https://wa.me/79163334050?text=' + encodeURIComponent(text);
+        var win = window.open(url, '_blank');
+
+        if (!win) {
+          showToast('Браузер заблокировал переход. Напишите нам в WhatsApp по номеру +7 (916) 333-40-50.');
+        } else {
+          showToast('Заявка сформирована — отправьте её в WhatsApp. Мы подтвердим заказ.');
+        }
+
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
